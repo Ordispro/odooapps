@@ -2,8 +2,8 @@
     'name': 'Website Helpdesk',
     'version': '20.0.1.0.1',
     'category': 'Website/Website',
-    'summary': 'Helpdesk ticket form on your website: a Help page with the teams, a ticket form per team '
-               'with attachments, the ticket number on the confirmation page and a link to the portal',
+    'summary': 'Website helpdesk management: a Help page with the teams, a helpdesk ticket form per team with '
+               'attachments, the ticket number on the confirmation page and a link to the portal',
     'description': """
 Publish a ticket form for your helpdesk teams on the website. Customers pick a team on the Help page,
 fill in their name, email, phone, subject, description and attachments, and get the ticket number and a

@@ -3,8 +3,8 @@
     'version': '20.0.1.0.4',
     'category': 'Services/Helpdesk',
     'sequence': 45,
-    'summary': 'Helpdesk and customer support tickets: teams, email alias, automatic assignment, SLA policies, '
-               'customer portal, ratings, canned responses, merge tickets and reports',
+    'summary': 'Helpdesk management and customer support tickets: teams, email alias, automatic assignment, SLA '
+               'policies, customer portal, ratings, canned responses, merge tickets and reports',
     'description': """
 Helpdesk app for customer support: tickets created from the email alias of each team or by your
 agents, assigned by hand, to the agent with the fewest open tickets or in turn, tracked through

@@ -762,8 +762,8 @@ msgstr ""
 #. module: om_pos_kitchen
 #: model:ir.module.module,summary:base.module_om_pos_kitchen
 msgid ""
-"Kitchen, bar and counter screens for the Point of Sale: a card per order, "
-"stages with one tap, live changes and cancellations, works without "
+"POS kitchen screen, kitchen display, bar and counter screens: a card per "
+"order, stages with one tap, live changes and cancellations, works without "
 "connection, keyboard and bump bar, speed per day"
 msgstr ""
 

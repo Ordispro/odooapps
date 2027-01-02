@@ -2081,8 +2081,8 @@ msgstr ""
 #. module: om_whatsapp
 #: model:ir.module.module,summary:base.module_om_whatsapp
 msgid ""
-"WhatsApp Cloud API, Meta WhatsApp, WhatsApp Business API, WhatsApp "
-"Automation, WhatsApp Invoice"
+"Odoo WhatsApp Connector, WhatsApp Cloud API, Meta WhatsApp, WhatsApp "
+"Business API, WhatsApp Automation, WhatsApp Invoice"
 msgstr ""
 
 #. module: om_whatsapp

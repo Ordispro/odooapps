@@ -114,8 +114,8 @@ msgstr ""
 #. module: om_login_as
 #: model:ir.module.module,summary:base.module_om_login_as
 msgid ""
-"Login as User, Impersonate User, Switch User, Sign in as, Act as User, "
-"Support Login, Become User, Sudo User"
+"Login as Any User, Login as User, Impersonate User, Switch User, Sign in as, "
+"Act as User, Support Login, Become User, Sudo User"
 msgstr ""
 
 #. module: om_login_as

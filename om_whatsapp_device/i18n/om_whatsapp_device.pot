@@ -315,7 +315,8 @@ msgstr ""
 #. module: om_whatsapp_device
 #: model:ir.module.module,summary:base.module_om_whatsapp_device
 msgid ""
-"Set up the bridge, scan the QR from your phone, and send WhatsApp from Odoo"
+"Odoo WhatsApp Connector: set up the bridge, scan the QR from your phone, and "
+"send WhatsApp from Odoo"
 msgstr ""
 
 #. module: om_whatsapp_device
