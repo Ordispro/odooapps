@@ -4,11 +4,13 @@
 # Hidden values are blanked, not removed, so views referring to them keep working.
 # Which call a client made (_om_rpc_entry) is told by om_user_audit.
 import logging
+import threading
 
 from dateutil.relativedelta import relativedelta
 
 from odoo import _, api, fields, models
 from odoo.fields import Command, Domain
+from odoo.http import request
 from odoo.tools.safe_eval import datetime, safe_eval, time
 
 from .conditions import condition_domain
@@ -19,6 +21,9 @@ _logger = logging.getLogger(__name__)
 AGGREGATE_SEPARATOR = ':'
 # the summary of extra totals lines of a quotation (sale.order)
 EXTRA_TOTALS = 'extra_total_fields'
+# the calls of the screens, which blank the hidden fields of their result
+BLANKED_CALLS = ('read', 'search_read', 'web_read', 'web_search_read', 'web_read_group', 'web_save', 'onchange',
+                 'get_views')
 DOMAIN_SUBQUERY_OPERATORS = ('any', 'not any', 'any!', 'not any!')
 
 
@@ -427,7 +432,8 @@ class Base(models.AbstractModel):
         return result
 
     @api.model
-    def read_group(self, domain, groupby=(), aggregates=(), having=(), offset=0, limit=None, order=None):
+    def _read_group(self, domain, groupby=(), aggregates=(), having=(), offset=0, limit=None, order=None):
+        # read_group is final and only calls this; the calls of Odoo's own code are not checked
         rules = self._om_rpc_entry('read_group') and self._om_field_rules()
         if rules:
             self._om_check_domain(rules, domain)
@@ -435,7 +441,7 @@ class Base(models.AbstractModel):
             self._om_check_specs(rules, groupby)
             self._om_check_specs(rules, aggregates)
             self._om_check_order(rules, order)
-        return super().read_group(
+        return super()._read_group(
             domain, groupby=groupby, aggregates=aggregates, having=having, offset=offset, limit=limit,
             order=order)
 
@@ -541,6 +547,7 @@ class Base(models.AbstractModel):
         result = super().web_resequence(specification, field_name=field_name, offset=offset)
         return self._om_blank(rules, result, specification) if rules else result
 
+    @api.model
     def onchange_batch(self, values_list, field_names, fields_spec):
         rules = self._om_rpc_entry('onchange_batch') and self._om_field_rules()
         result = super().onchange_batch(values_list, field_names, fields_spec)
@@ -576,10 +583,22 @@ class Base(models.AbstractModel):
             model = self.env[field.comodel_name]
 
     @api.model
+    def _om_blanked_call(self):
+        """ Whether the client called a method that blanks the hidden fields of its result itself. """
+        if request:
+            method = (getattr(request, 'om_rpc_entry', None) or (None, None))[1]
+        else:
+            method = (getattr(threading.current_thread(), 'rpc_model_method', None) or '').rpartition('.')[2]
+        return method in BLANKED_CALLS
+
+    @api.model
     def _has_field_access(self, field, operation):
         # /web/content and /web/image only ask this. Limited to binary fields:
         # Odoo's own code reads the other types as the user.
+        # The calls of a screen go through, their result is blanked: refused, the
+        # screens holding a hidden image would not open.
         if (operation == 'read' and field.type in ('binary', 'image') and not self.env.su
+                and not self._om_blanked_call()
                 and super()._has_field_access(field, operation)):
             rules = self.env['om.access.profile']._current_rules()
             if rules.enabled and field.name in self._om_hidden(rules, self._name):
