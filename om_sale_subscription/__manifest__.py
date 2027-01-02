@@ -2,8 +2,9 @@
     'name': 'Subscriptions',
     'version': '20.0.1.0.6',
     'category': 'Sales/Subscriptions',
-    'summary': 'Recurring sales orders: subscription plans, recurring invoices, automatic payments, '
-               'upsell, renewal, pause and close, customer portal, MRR, ARR, churn and retention reports',
+    'summary': 'Subscription management with recurring sales orders: subscription plans, recurring invoices, '
+               'automatic payments, upsell, renewal, pause and close, customer portal, MRR, ARR, churn and retention '
+               'reports',
     'description': 'Sell subscriptions from sales orders: recurring plans, prices per plan, automatic invoices '
                    'and payments with saved payment methods, upsell and renewal quotations, pause and close, '
                    'customer portal and MRR reports.',

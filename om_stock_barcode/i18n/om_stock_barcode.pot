@@ -662,9 +662,10 @@ msgstr ""
 #. module: om_stock_barcode
 #: model:ir.module.module,summary:base.module_om_stock_barcode
 msgid ""
-"Scan receipts, deliveries, internal transfers and inventory counts on a "
-"phone, a tablet or a handheld scanner: lots, serial numbers, packages, "
-"locations, GS1 barcodes, camera scanning, stock lookup"
+"Barcode scanner, barcode for Community: scan receipts, deliveries, internal "
+"transfers and inventory counts on a phone, a tablet or a handheld scanner: "
+"lots, serial numbers, packages, locations, GS1 barcodes, camera scanning, "
+"stock lookup"
 msgstr ""
 
 #. module: om_stock_barcode

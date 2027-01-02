@@ -429,8 +429,8 @@ msgstr ""
 #. module: om_whatsapp_web
 #: model:ir.module.module,summary:base.module_om_whatsapp_web
 msgid ""
-"WhatsApp Web, Send WhatsApp from Odoo, WhatsApp PDF, WhatsApp Invoice, "
-"WhatsApp without API"
+"Odoo WhatsApp Connector, WhatsApp Web, Send WhatsApp from Odoo, WhatsApp "
+"PDF, WhatsApp Invoice, WhatsApp without API"
 msgstr ""
 
 #. module: om_whatsapp_web
