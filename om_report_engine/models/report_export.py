@@ -197,6 +197,7 @@ class ReportOmReportEngineDynamic(models.AbstractModel):
         # commercial letterhead. Statements addressed to a partner keep it.
         if app != 'accounting' or export.get('recipient'):
             return 'web.external_layout'
+        # TODO: in 21.0, remove this check, the parameter and the post_init_hook: always use the compact layout.
         if not self.env['ir.config_parameter'].sudo().get_bool('om_report_engine.compact_accounting_pdf'):
             return 'web.external_layout'
         # Respect an explicitly configured optional report layout, when present.

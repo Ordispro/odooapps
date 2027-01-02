@@ -9,6 +9,7 @@ class ResConfigSettings(models.TransientModel):
         config_parameter='om_dynamic_reports.show_pdf_reports',
         help="Also show the classic PDF report menus under Reporting next to the Dynamic Reports. "
              "The dynamic reports print to PDF too.")
+    # TODO: in 21.0, remove this setting: the compact layout is always used.
     om_compact_accounting_pdf = fields.Boolean(
         string="Compact Accounting PDF Layout",
         config_parameter='om_report_engine.compact_accounting_pdf',
