@@ -1,6 +1,6 @@
 {
     'name': 'Indonesia - Fiscal Depreciation (PMK 72/2023)',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Accounting/Localizations',
     'summary': 'Indonesian income tax depreciation next to the book depreciation of Odoo Mates assets: Kelompok 1-4 '
                'and buildings, straight line or declining balance, fiscal correction, deferred tax and the '
