@@ -1,6 +1,6 @@
 {
     'name': 'Kitchen Screen for Point of Sale',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Sales/Point of Sale',
     'summary': 'POS kitchen screen, kitchen display, bar and counter screens: a card per order, stages with one tap, '
                'live changes and cancellations, works without connection, keyboard and bump bar, speed per day',

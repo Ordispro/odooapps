@@ -1,6 +1,6 @@
 {
     'name': 'Helpdesk',
-    'version': '20.0.1.0.4',
+    'version': '20.0.1.0.5',
     'category': 'Services/Helpdesk',
     'sequence': 45,
     'summary': 'Helpdesk management and customer support tickets: teams, email alias, automatic assignment, SLA '

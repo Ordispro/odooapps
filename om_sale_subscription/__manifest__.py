@@ -1,6 +1,6 @@
 {
     'name': 'Subscriptions',
-    'version': '20.0.1.0.6',
+    'version': '20.0.1.0.7',
     'category': 'Sales/Subscriptions',
     'summary': 'Subscription management with recurring sales orders: subscription plans, recurring invoices, '
                'automatic payments, upsell, renewal, pause and close, customer portal, MRR, ARR, churn and retention '

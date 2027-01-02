@@ -1,6 +1,6 @@
 {
     'name': 'POS Access Control',
-    'version': '0.1.2',
+    'version': '0.1.3',
     'author': 'Odoo Mates',
     'category': 'Sales/Point of Sale',
     'summary': 'POS user restrict: limit what each cashier may do in the Point of Sale: refunds, discounts, prices, '
